@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahya Mohamed | Software Developer</title>
+  <meta name="description" content="Professional portfolio of Yahya Mohamed – Frontend, Backend, and Mobile App Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+  /* Backgrounds */
+  --bg-primary: #f8f5f0;   /* soft cream */
+  --bg-secondary: #f1ede6; /* slightly darker cream */
+  --bg-card: rgba(0, 0, 0, 0.04);
+
+  /* Accent */
+  --accent: #5292c1; /* warm gold / cream accent */
+  --accent-soft: rgba(198, 161, 91, 0.2);
+
+  /* Text */
+  --text-primary: #2b2b2b; /* dark charcoal */
+  --text-secondary: #6b6b6b;
+
+  /* Borders */
+  --border: rgba(235, 190, 124, 0.1);
+
+  /* Radius & layout (unchanged) */
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.15), transparent 40%),
+                  radial-gradient(1000px 600px at 90% 10%, rgba(99, 102, 241, 0.12), transparent 45%),
+                  linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* =====================
+       Layout Utilities
+    ====================== */
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    /* =====================
+       Header / Navigation
+    ====================== */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =====================
+       Hero Section
+    ====================== */
+
+    .hero {
+      padding: 120px 0 140px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #020617;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat strong {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: block;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================
+       Services
+    ====================== */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* =====================
+       Skills
+    ====================== */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .skill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* =====================
+       Projects
+    ====================== */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .project-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #1e293b, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .project-content {
+      padding: 22px;
+    }
+
+    .project-content h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-content p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-tags span {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* =====================
+       Contact
+    ====================== */
+
+    .contact-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-box p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    /* =====================
+       Footer
+    ====================== */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* =====================
+       Responsive
+    ====================== */
+
+    @media (max-width: 1000px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Yahya<span>.</span></div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Software Developer</span>
+        <h1>Hi, I’m <span>Yahya Mohamed</span><br />I build modern digital products.</h1>
+        <p>
+          I’m a software developer specializing in frontend development, backend systems,
+          and mobile applications. I design and build clean, scalable, and user-focused
+          solutions that help ideas turn into reliable products.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Professional Overview</h3>
+        <div class="stats">
+          <div class="stat">
+            <strong>3+</strong>
+            <span>Years Experience</span>
+          </div>
+          <div class="stat">
+            <strong>20+</strong>
+            <span>Completed Projects</span>
+          </div>
+          <div class="stat">
+            <strong>10+</strong>
+            <span>Happy Clients</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Commitment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">About Me</span>
+        <h2>Passionate about building quality software</h2>
+        <p>
+          I am a results-driven software developer with experience across web and mobile
+          platforms. My focus is on writing clean code, creating intuitive user interfaces,
+          and building reliable backend architectures that scale with business needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">What I Do</span>
+        <h2>Services</h2>
+        <p>End-to-end development services tailored to modern digital products.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Frontend Development</h3>
+          <p>
+            Building responsive, accessible, and visually appealing user interfaces using
+            modern web technologies and best practices.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>Backend Development</h3>
+          <p>
+            Designing secure, scalable server-side systems, APIs, and databases that power
+            reliable and high-performing applications.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>Mobile App Development</h3>
+          <p>
+            Creating efficient and user-friendly mobile applications with smooth performance
+            and clean architecture.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Technical Stack</span>
+        <h2>Skills & Technologies</h2>
+        <p>Tools and technologies I use to build modern applications.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">Express</div>
+        <div class="skill">REST APIs</div>
+        <div class="skill">Databases (SQL / NoSQL)</div>
+        <div class="skill">Git & GitHub</div>
+        <div class="skill">Flutter / React Native</div>
+        <div class="skill">UI/UX Principles</div>
+        <div class="skill">Performance Optimization</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Portfolio</span>
+        <h2>Selected Projects</h2>
+        <p>A selection of projects showcasing my skills and experience.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb">Project Screenshot</div>
+          <div class="project-content">
+            <h4>Web Application Dashboard</h4>
+            <p>
+              A responsive web dashboard built with a modern frontend stack and secure
+              backend APIs.
+            </p>
+            <div class="project-tags">
+              <span>Frontend</span><span>Backend</span><span>API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">Project Screenshot</div>
+          <div class="project-content">
+            <h4>Mobile Productivity App</h4>
+            <p>
+              A cross-platform mobile application focused on performance, usability,
+              and clean design.
+            </p>
+            <div class="project-tags">
+              <span>Mobile</span><span>UI/UX</span><span>Performance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">Project Screenshot</div>
+          <div class="project-content">
+            <h4>Business Website</h4>
+            <p>
+              A professional business website designed for speed, SEO, and
+              user engagement.
+            </p>
+            <div class="project-tags">
+              <span>HTML</span><span>CSS</span><span>SEO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box">
+        <h3>Let’s Work Together</h3>
+        <p>
+          Interested in working together or have a project in mind? I’m open to
+          freelance opportunities, collaborations, and full-time roles.
+        </p>
+        <a href="mailto:your.email@example.com" class="btn btn-primary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2026 Yahya Mohamed. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
